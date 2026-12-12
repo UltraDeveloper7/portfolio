@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Μαραθώνειο · Δείγμα ημερολογίου</title>
+  <link rel="icon" href="assets/mark.png">
+  <link rel="stylesheet" href="concept.css">
+  <script defer src="marathonio.js"></script>
+  <style>
+    body{--ground:#f5f5fb;--panel:#e7e8f7;--ink:#221f4f;--soft:#56547a;--fill:#2d2c73;--line:#c5c6e1;--round:10px}
+    .case-head{padding-block:36px 24px}.case-head h1{font-size:clamp(35px,6.1vw,75px);line-height:1.04;letter-spacing:-.065em}.case-head p{margin-top:11px;max-width:64ch;color:var(--soft)}
+    .calendar{margin-bottom:26px;padding:clamp(12px,2.1vw,29px);border:1px solid var(--line);border-radius:16px;background:#fff}.calendar h2{font-size:clamp(23px,3vw,34px);letter-spacing:-.045em}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}.toolbar label{font-weight:800;font-size:13px}.toolbar select{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:7px;min-height:44px;background:white;padding:6px 9px;margin-left:5px}
+    .agenda{width:100%;border-collapse:collapse;table-layout:fixed}.agenda th,.agenda td{padding:7px;border:1px solid var(--line);text-align:left}.agenda thead{background:var(--panel)}.agenda th:first-child{width:70px}.agenda tbody th{color:var(--soft);font-size:13px}.slot{min-height:57px;width:100%;border:0;border-radius:6px;text-align:left;background:#e7edfc;padding:7px 8px;line-height:1.25;font-size:13px;font-weight:800}.slot small{display:block;color:var(--soft);font-size:12px;margin-top:3px}.slot:hover{background:#d7dcfa}.slot.free{min-height:57px;background:#f8f8fc;color:var(--soft);font-weight:600}.logging{min-height:28px;margin-top:10px;color:var(--soft)}
+    dialog{border:1px solid var(--line);border-radius:18px;padding:24px;width:min(460px,calc(100% - 24px));color:var(--ink)}dialog::backdrop{background:#211e49a5}dialog h2{line-height:1.15;margin-bottom:12px}dialog p{margin-bottom:12px}dialog label{display:block;font-weight:800}dialog select{display:block;margin:4px 0 15px;min-height:45px;padding:4px 8px;font:inherit;width:100%}.case-footer{padding-block:0 40px;color:var(--soft)}
+    @media(max-width:500px){.case-head{padding-top:27px}.agenda th:first-child{width:52px}.agenda th,.agenda td{padding:5px}.agenda thead th{font-size:12px}.slot{padding-inline:6px;overflow-wrap:anywhere}.toolbar{align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#calendar">Στο ημερολόγιο</a>
+  <header class="demo-strip"><div class="shell"><a href="index.html#work">← Πίσω στο portfolio</a><span>Συνθετικά στοιχεία</span></div></header>
+  <main class="shell">
+    <div class="case-head"><h1>Μαραθώνειο</h1><p>Δείγμα από τον σχεδιασμό του ημερολογίου για τη γραμματεία πολυϊατρείου. Ανοίξτε ένα ραντεβού για να το μεταφέρετε σε διαθέσιμη ώρα.</p></div>
+    <section class="calendar" id="calendar" aria-labelledby="calendar-title">
+      <div class="toolbar"><h2 id="calendar-title">Ημερήσιο πρόγραμμα</h2><label>Μονάδα <select id="unit"><option value="a">Μονάδα Α</option><option value="b">Μονάδα Β</option></select></label></div>
+      <table class="agenda" aria-label="Δείγμα ημερήσιου προγράμματος">
+        <thead><tr><th scope="col">Ώρα</th><th scope="col">Ιατρείο 1</th><th scope="col">Ιατρείο 2</th></tr></thead>
+        <tbody id="slots"></tbody>
+      </table>
+      <p class="logging" id="changes" role="status">Οι αλλαγές ισχύουν για όσο παραμένει ανοιχτή η σελίδα.</p>
+    </section>
+    <p class="case-footer"><a href="https://marathonio.gr/" target="_blank" rel="noopener">Ιστότοπος του πολυϊατρείου ↗</a></p>
+  </main>
+  <dialog id="move" aria-labelledby="move-title">
+    <form method="dialog">
+      <h2 id="move-title">Μεταφορά ραντεβού</h2>
+      <p id="move-info"></p>
+      <label>Νέα ώρα <select id="new-time" required></select></label>
+      <button class="cta" id="confirm" value="confirm">Μεταφορά στο demo</button>
+      <button class="secondary" value="cancel" formnovalidate>Κλείσιμο</button>
+    </form>
+  </dialog>
+</body>
+</html>

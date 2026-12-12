@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio του Κωνσταντίνου Τουτούνα με επιλεγμένα έργα, εφαρμογές, κώδικα στο GitHub και δημόσιο βιογραφικό.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f6f3ec">
+  <title>Κωνσταντίνος Τουτούνας — Portfolio ιστοσελίδων</title>
+  <link rel="icon" href="assets/mark.png">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="exhibit.css">
+  <script defer src="projects.js"></script>
+  <script defer src="portfolio.js"></script>
+  <script defer src="exhibit.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Στο περιεχόμενο</a>
+<div id="start">
+  <header class="mast wrap">
+    <a class="brand" href="#start" aria-label="Κωνσταντίνος Τουτούνας, αρχική"><span class="monogram" aria-hidden="true">ΚΤ</span> Κωνσταντίνος Τουτούνας</a>
+    <nav aria-label="Ενότητες portfolio">
+      <a href="#work">Έργα</a>
+      <a href="#about">Βιογραφικό</a>
+      <a href="#code">Κώδικας</a>
+      <a href="#estate">Πρωτότυπα</a>
+    </nav>
+    <a class="head-link" href="https://github.com/UltraDeveloper7" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+</div>
+<main id="main" tabindex="-1">
+<div class="opening">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Κωνσταντίνος<br> Τουτούνας</h1>
+        <p class="intro">Διπλωματούχος Ηλεκτρολόγος Μηχανικός και Μηχανικός Υπολογιστών του Πανεπιστημίου Πατρών. Σχεδιάζω και αναπτύσσω ιστοσελίδες, εφαρμογές και εργαλεία για πραγματικές διαδικασίες.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">Δείτε τα έργα</a>
+          <a class="btn plain" href="#about">Βιογραφικό <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
+      <section class="exhibit" id="project-exhibit" aria-label="Διαδραστική παρουσίαση έργων">
+        <div class="exhibit-stage" id="exhibit-stage">
+          <div class="exhibit-floor" aria-hidden="true"></div>
+          <div class="exhibit-rig" id="exhibit-rig" aria-hidden="true">
+            <div class="exhibit-panel" data-slot="front"><img src="assets/work-unc.webp" width="1340" height="845" alt="" fetchpriority="high"></div>
+          </div>
+          <span class="exhibit-name">Επιλεγμένα έργα</span>
+          <span class="exhibit-position" id="exhibit-position" aria-hidden="true"></span>
+        </div>
+        <div class="exhibit-description">
+          <div class="exhibit-label" aria-live="polite"><strong id="exhibit-title">UNC</strong><span id="exhibit-kind">Εφαρμογή σε ανάπτυξη</span></div>
+          <div class="exhibit-actions">
+            <button type="button" class="exhibit-control" id="exhibit-zoom" hidden>Μεγέθυνση</button>
+            <a class="exhibit-control exhibit-link" id="exhibit-link" href="unc.html">Άνοιγμα έργου <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="exhibit-navigation" id="exhibit-navigation" hidden>
+          <button type="button" id="exhibit-prev" class="exhibit-arrow" aria-label="Προηγούμενο έργο">←</button>
+          <div id="exhibit-choices" class="exhibit-choices" role="group" aria-label="Επιλογή έργου"></div>
+          <button type="button" id="exhibit-next" class="exhibit-arrow" aria-label="Επόμενο έργο">→</button>
+        </div>
+      </section>
+    </section>
+</div>
+<div id="showcase">
+  <section class="work-section wrap section" id="work" aria-labelledby="work-title">
+    <div class="section-top">
+      <h2 id="work-title"><span id="dental"></span>Επιλεγμένα έργα</h2>
+      <p>Ιστοσελίδες, επανασχεδιασμοί WordPress, εφαρμογές και κώδικας στο GitHub.</p>
+    </div>
+    <div class="work-tools" id="work-tools" hidden>
+      <div class="work-filters" role="group" aria-label="Φίλτρα έργων">
+        <button type="button" data-work-filter="all" aria-pressed="true">Όλα</button>
+        <button type="button" data-work-filter="apps" aria-pressed="false">Εφαρμογές</button>
+        <button type="button" data-work-filter="websites" aria-pressed="false">Ιστοσελίδες</button>
+      </div>
+      <p class="work-count" id="work-count" role="status"></p>
+    </div>
+    <div class="work-grid" id="work-grid"></div>
+  </section>
+  <section class="about-section" id="about" aria-labelledby="about-title">
+    <div class="wrap section profile">
+      <div>
+        <h2 id="about-title">Βιογραφικό</h2>
+        <p>Δίπλωμα Ηλεκτρολόγου Μηχανικού και Μηχανικού Υπολογιστών από το Πανεπιστήμιο Πατρών. Η δουλειά μου περιλαμβάνει ανάπτυξη εφαρμογών, βάσεις δεδομένων και μηχανική μάθηση.</p>
+        <a class="btn primary" href="assets/Konstantinos_Toutounas_CV.pdf" target="_blank" rel="noopener">Άνοιγμα βιογραφικού (PDF) ↗</a>
+      </div>
+      <div class="profile-project">
+        <h3>Εφαρμογή διαχείρισης ακαδημίας τένις</h3>
+        <p>Για ακαδημία τένις στο Μαρούσι, με διαχείριση μελών και συνδρομών, προγραμματισμό γηπέδων και καταγραφή παρουσιών.</p>
+        <p class="stack-note">Python, SQLite, Streamlit</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section code-section" id="code" aria-labelledby="code-title">
+    <div class="section-top">
+      <h2 id="code-title">Επιπλέον έργα στο GitHub</h2>
+      <p>Δύο παραδείγματα εφαρμογής μηχανικής μάθησης σε εικόνες.</p>
+    </div>
+    <div class="repo-list">
+      <article><h3>PhotoGroupAI</h3><p>Εφαρμογή με γραφικό περιβάλλον για αυτόματη ομαδοποίηση φωτογραφιών με K-means και DBSCAN.</p><a class="text-link" href="https://github.com/UltraDeveloper7/PhotoGroupAI" target="_blank" rel="noopener">Κώδικας PhotoGroupAI ↗</a></article>
+      <article><h3>Handwritten Digit Recognizer</h3><p>Αναγνώριση χειρόγραφων ψηφίων με συνελικτικό νευρωνικό δίκτυο στο σύνολο δεδομένων MNIST.</p><a class="text-link" href="https://github.com/UltraDeveloper7/Handwritten-Digit-Recognizer" target="_blank" rel="noopener">Κώδικας αναγνώρισης ψηφίων ↗</a></article>
+    </div>
+  </section>
+  <section class="estate-section" id="estate" aria-labelledby="estate-title">
+    <div class="wrap section">
+      <div class="section-top">
+        <h2 id="estate-title">Μεσιτικά πρωτότυπα</h2>
+        <p>Δύο διαδραστικά δείγματα με ενδεικτικές αγγελίες, αναζήτηση κατοικίας και παρουσίαση ακινήτου.</p>
+      </div>
+      <div class="lab-grid" id="estate-grid"></div>
+    </div>
+  </section>
+  <section class="lab-section wrap section" id="lab" aria-labelledby="lab-title">
+    <div class="section-top">
+      <h2 id="lab-title">Αρχιτεκτονική και φιλοξενία</h2>
+      <p>Δύο ακόμα πρωτότυπα, με κατάλογο αρχιτεκτονικών έργων και επιλογή διαμονής.</p>
+    </div>
+    <div class="lab-grid" id="lab-grid"></div>
+  </section>
+  <section class="closing" aria-labelledby="closing-title">
+    <div class="wrap closing-inner">
+      <div><h2 id="closing-title">Ας συζητήσουμε το έργο σας</h2>
+      <p>Πείτε μου τι θέλετε να μπορεί να κάνει ο επισκέπτης της ιστοσελίδας σας.</p></div>
+      <a class="btn inverse" href="mailto:konstantinostoutounas@gmail.com?subject=Συζήτηση%20για%20ιστοσελίδα">Επικοινωνία με τον Κωνσταντίνο <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</div>
+</main>
+<dialog class="exhibit-dialog" id="exhibit-dialog" aria-labelledby="exhibit-dialog-title">
+  <div class="exhibit-dialog-head">
+    <h2 id="exhibit-dialog-title">Προβολή έργου</h2>
+    <button type="button" class="exhibit-control" id="exhibit-close">Κλείσιμο</button>
+  </div>
+  <img id="exhibit-dialog-image" alt="" width="1340" height="845">
+  <p id="exhibit-dialog-copy"></p>
+  <a class="btn primary" id="exhibit-dialog-link" href="unc.html">Άνοιγμα παρουσίασης ↗</a>
+</dialog>
+<footer class="wrap footer"><a class="brand" href="#start"><span class="monogram" aria-hidden="true">ΚΤ</span> Κωνσταντίνος Τουτούνας</a><a class="head-link" href="https://github.com/UltraDeveloper7" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>
