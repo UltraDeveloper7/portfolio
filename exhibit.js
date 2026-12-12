@@ -8,11 +8,22 @@ function initializeExhibit() {
   const choices = selector('exhibit-choices');
   const title = selector('exhibit-title');
   const kind = selector('exhibit-kind');
+  const label = selector('exhibit-label');
   const position = selector('exhibit-position');
   const link = selector('exhibit-link');
   const zoom = selector('exhibit-zoom');
   const dialog = selector('exhibit-dialog');
+  const rotation = selector('exhibit-rotation');
+  const rotationLabel = selector('exhibit-rotation-label');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const hover = matchMedia('(hover: hover) and (pointer: fine)');
+  const rotationDelay = 5000;
   let selected = 0;
+  let autoRotate = false;
+  let rotationTimer = 0;
+  let pointerOverStage = false;
+  let touchStart = null;
+  let inView = !('IntersectionObserver' in window);
 
   const panels = projects.map((project, index) => {
     if (index === 0) return rig.querySelector('.exhibit-panel');
@@ -32,7 +43,7 @@ function initializeExhibit() {
     button.type = 'button';
     button.className = 'exhibit-choice';
     button.textContent = project.name;
-    button.addEventListener('click', () => show(index));
+    button.addEventListener('click', () => selectProject(index));
     choices.append(button);
     return button;
   });
@@ -52,11 +63,49 @@ function initializeExhibit() {
     link.setAttribute('aria-label', 'Άνοιγμα έργου · ' + project.name);
   }
 
-  selector('exhibit-prev').addEventListener('click', () => show(selected - 1));
-  selector('exhibit-next').addEventListener('click', () => show(selected + 1));
-  let touchStart = null;
+  // Schedule from the last change so returning to the gallery gives the current project a full turn.
+  function scheduleRotation() {
+    clearTimeout(rotationTimer);
+    if (!autoRotate || !inView || document.hidden || pointerOverStage || touchStart) return;
+    rotationTimer = setTimeout(() => {
+      show(selected + 1);
+      scheduleRotation();
+    }, rotationDelay);
+  }
+
+  function setRotation(enabled) {
+    autoRotate = enabled;
+    rotation.dataset.playing = String(enabled);
+    rotationLabel.textContent = enabled ? 'Παύση' : 'Συνέχεια';
+    rotation.setAttribute('aria-label', rotationLabel.textContent + ' αυτόματης περιστροφής');
+    label.setAttribute('aria-live', enabled ? 'off' : 'polite');
+    scheduleRotation();
+  }
+
+  function selectProject(index) {
+    setRotation(false);
+    show(index);
+  }
+
+  rotation.addEventListener('click', () => setRotation(!autoRotate));
+  exhibit.addEventListener('focusin', (event) => {
+    if (event.target !== rotation && event.target.matches(':focus-visible')) setRotation(false);
+  });
+  stage.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    pointerOverStage = true;
+    scheduleRotation();
+  });
+  stage.addEventListener('pointerleave', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    pointerOverStage = false;
+    scheduleRotation();
+  });
+  selector('exhibit-prev').addEventListener('click', () => selectProject(selected - 1));
+  selector('exhibit-next').addEventListener('click', () => selectProject(selected + 1));
   stage.addEventListener('touchstart', (event) => {
     touchStart = event.touches.length === 1 ? event.touches[0] : null;
+    scheduleRotation();
   }, { passive: true });
   stage.addEventListener('touchend', (event) => {
     const start = touchStart;
@@ -65,18 +114,23 @@ function initializeExhibit() {
     const end = event.changedTouches[0];
     const dx = end.clientX - start.clientX;
     const dy = end.clientY - start.clientY;
-    if (Math.abs(dx) >= 55 && Math.abs(dx) > Math.abs(dy) * 1.5) show(selected + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) >= 55 && Math.abs(dx) > Math.abs(dy) * 1.5) selectProject(selected + (dx < 0 ? 1 : -1));
+    else scheduleRotation();
   }, { passive: true });
-  stage.addEventListener('touchcancel', () => { touchStart = null; });
+  stage.addEventListener('touchcancel', () => {
+    touchStart = null;
+    scheduleRotation();
+  });
   exhibit.addEventListener('keydown', (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
-    show(selected + (event.key === 'ArrowRight' ? 1 : -1));
+    selectProject(selected + (event.key === 'ArrowRight' ? 1 : -1));
   });
   if (typeof dialog.showModal === 'function') {
     zoom.hidden = false;
     zoom.addEventListener('click', () => {
+      setRotation(false);
       const project = projects[selected];
       selector('exhibit-dialog-title').textContent = project.name;
       const image = selector('exhibit-dialog-image');
@@ -91,11 +145,11 @@ function initializeExhibit() {
   }
   show(0);
   selector('exhibit-navigation').hidden = false;
+  setRotation(!reduced.matches);
+  rotation.hidden = false;
 
   // Scrolltide's layered camera uses two tilt springs and a slower depth spring.
   // Native scrolling stays in control. The frame loop stops once the camera settles.
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const hover = matchMedia('(hover: hover) and (pointer: fine)');
   const wide = matchMedia('(min-width: 720px)');
   const angles = [
     { key: '--exhibit-pitch', value: 0, target: 0, velocity: 0, unit: 'deg' },
@@ -104,7 +158,6 @@ function initializeExhibit() {
   ];
   let frame = 0;
   let previous = 0;
-  let inView = true;
   let measure = true;
 
   function canMove() {
@@ -181,13 +234,20 @@ function initializeExhibit() {
     if (canMove()) measureScroll();
     else stopMotion();
   }
-  reduced.addEventListener('change', syncMotion);
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) setRotation(false);
+    syncMotion();
+  });
   wide.addEventListener('change', syncMotion);
-  document.addEventListener('visibilitychange', syncMotion);
+  document.addEventListener('visibilitychange', () => {
+    syncMotion();
+    scheduleRotation();
+  });
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
       syncMotion();
+      scheduleRotation();
     });
     observer.observe(stage);
   }

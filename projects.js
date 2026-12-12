@@ -1,5 +1,10 @@
 const portfolioProjects = [
   {
+    id: 'exod', group: 'websites', name: 'e-exodikastikos', label: 'ΡΥΘΜΙΣΗ ΟΦΕΙΛΩΝ', status: 'Δημόσια ιστοσελίδα',
+    image: 'assets/work-exod.webp', url: 'https://e-exodikastikos.gr/',
+    description: 'Ο οδηγός και ο προέλεγχος δίνουν στον επισκέπτη σαφή επόμενα βήματα, από την πρώτη ενημέρωση για τον εξωδικαστικό μηχανισμό μέχρι την επικοινωνία.'
+  },
+  {
     id: 'unc', group: 'apps', name: 'UNC', label: 'ΝΑΥΤΙΛΙΑΚΕΣ ΔΙΑΔΙΚΑΣΙΕΣ', status: 'Σε ανάπτυξη',
     image: 'assets/work-unc.webp', url: 'unc.html', action: 'Παρουσίαση του UNC ↗',
     description: 'Εσωτερική εφαρμογή της Union Commercial Incorporated για τη διαχείριση του στόλου, των πληρωμάτων και των εργασιών του γραφείου.'
@@ -9,11 +14,6 @@ const portfolioProjects = [
     image: 'assets/work-foodies.webp', url: 'foodies.html', action: 'Παρουσίαση του Foodies ↗',
     repository: 'https://github.com/UltraDeveloper7/Foodies',
     description: 'Εφαρμογή παραγγελιών εμπνευσμένη από το efood, με αναζήτηση καταστημάτων, μενού, καλάθι και ιστορικό παραγγελιών.'
-  },
-  {
-    id: 'exod', group: 'websites', name: 'e-exodikastikos', label: 'ΡΥΘΜΙΣΗ ΟΦΕΙΛΩΝ', status: 'Ιστοσελίδα',
-    image: 'assets/work-exod.webp', url: 'https://e-exodikastikos.gr/',
-    description: 'Παρουσίαση του εξωδικαστικού μηχανισμού, με καθοδήγηση για τον προέλεγχο και την επικοινωνία.'
   },
   {
     id: 'logismos', group: 'websites', name: 'e-logismos', label: 'ΛΟΓΙΣΤΙΚΟ ΓΡΑΦΕΙΟ', status: 'WordPress · Δοκιμαστική έκδοση',

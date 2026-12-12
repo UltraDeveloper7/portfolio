@@ -5,38 +5,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Portfolio του Κωνσταντίνου Τουτούνα με επιλεγμένα έργα, εφαρμογές, κώδικα στο GitHub και δημόσιο βιογραφικό.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f6f3ec">
-  <title>Κωνσταντίνος Τουτούνας — Portfolio ιστοσελίδων</title>
+  <meta name="theme-color" content="#101f1c">
+  <title>Κωνσταντίνος Τουτούνας — Ιστοσελίδες και εφαρμογές</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Κωνσταντίνος Τουτούνας — Ιστοσελίδες και εφαρμογές">
+  <meta property="og:description" content="Επιλεγμένα έργα, εφαρμογές και διαδραστικά πρωτότυπα.">
+  <meta property="og:url" content="https://ultradeveloper7.github.io/portfolio/">
+  <meta property="og:image" content="https://ultradeveloper7.github.io/portfolio/assets/portfolio-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Η αρχική σελίδα του portfolio με τη 3D συλλογή έργων.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.png">
   <link rel="stylesheet" href="portfolio.css">
   <link rel="stylesheet" href="exhibit.css">
-  <script defer src="projects.js"></script>
-  <script defer src="portfolio.js"></script>
-  <script defer src="exhibit.js"></script>
+  <link rel="stylesheet" href="showcase.css">
+  <script defer src="projects.js?v=2"></script>
+  <script defer src="portfolio.js?v=2"></script>
+  <script defer src="exhibit.js?v=2"></script>
 </head>
-<body>
+<body class="portfolio-home">
 <a class="skip" href="#main">Στο περιεχόμενο</a>
 <div id="start">
   <header class="mast wrap">
     <a class="brand" href="#start" aria-label="Κωνσταντίνος Τουτούνας, αρχική"><span class="monogram" aria-hidden="true">ΚΤ</span> Κωνσταντίνος Τουτούνας</a>
     <nav aria-label="Ενότητες portfolio">
       <a href="#work">Έργα</a>
-      <a href="#about">Βιογραφικό</a>
-      <a href="#code">Κώδικας</a>
       <a href="#estate">Πρωτότυπα</a>
+      <a href="#about">Βιογραφικό</a>
     </nav>
-    <a class="head-link" href="https://github.com/UltraDeveloper7" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    <a class="head-link" href="#contact">Επικοινωνία <span aria-hidden="true">↘</span></a>
   </header>
 </div>
 <main id="main" tabindex="-1">
 <div class="opening">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">Κωνσταντίνος<br> Τουτούνας</h1>
-        <p class="intro">Διπλωματούχος Ηλεκτρολόγος Μηχανικός και Μηχανικός Υπολογιστών του Πανεπιστημίου Πατρών. Σχεδιάζω και αναπτύσσω ιστοσελίδες, εφαρμογές και εργαλεία για πραγματικές διαδικασίες.</p>
+        <h1 id="hero-title">Ιστοσελίδες και εφαρμογές για <em>επιχειρήσεις.</em></h1>
+        <p class="intro">Σχεδιάζω και αναπτύσσω ιστοσελίδες που παρουσιάζουν καθαρά τις υπηρεσίες σας και εφαρμογές που απλοποιούν την καθημερινή δουλειά.</p>
         <div class="actions">
-          <a class="btn primary" href="#work">Δείτε τα έργα</a>
-          <a class="btn plain" href="#about">Βιογραφικό <span aria-hidden="true">↘</span></a>
+          <a class="btn primary" href="#work">Δείτε τα έργα <span aria-hidden="true">↘</span></a>
+          <a class="btn plain" href="#contact">Συζητήστε το έργο σας</a>
         </div>
       </div>
       <section class="exhibit" id="project-exhibit" aria-label="Διαδραστική παρουσίαση έργων">
@@ -49,8 +58,14 @@
           <span class="exhibit-position" id="exhibit-position" aria-hidden="true"></span>
         </div>
         <div class="exhibit-description">
-          <div class="exhibit-label" aria-live="polite"><strong id="exhibit-title">UNC</strong><span id="exhibit-kind">Εφαρμογή σε ανάπτυξη</span></div>
+          <div class="exhibit-label" id="exhibit-label" aria-live="off" aria-atomic="true"><strong id="exhibit-title">UNC</strong><span id="exhibit-kind">Εφαρμογή σε ανάπτυξη</span></div>
           <div class="exhibit-actions">
+            <button type="button" class="exhibit-control exhibit-rotation" id="exhibit-rotation" aria-controls="exhibit-stage" hidden>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path class="rotation-pause" d="M6 4v8m4-8v8"/><path class="rotation-play" d="m6 4 6 4-6 4z"/>
+              </svg>
+              <span id="exhibit-rotation-label">Παύση</span>
+            </button>
             <button type="button" class="exhibit-control" id="exhibit-zoom" hidden>Μεγέθυνση</button>
             <a class="exhibit-control exhibit-link" id="exhibit-link" href="unc.html">Άνοιγμα έργου <span aria-hidden="true">↗</span></a>
           </div>
@@ -67,7 +82,7 @@
   <section class="work-section wrap section" id="work" aria-labelledby="work-title">
     <div class="section-top">
       <h2 id="work-title"><span id="dental"></span>Επιλεγμένα έργα</h2>
-      <p>Ιστοσελίδες, επανασχεδιασμοί WordPress, εφαρμογές και κώδικας στο GitHub.</p>
+        <p>Από ιστοσελίδες που βοηθούν τον επισκέπτη να βρει τι χρειάζεται μέχρι εφαρμογές για ραντεβού, παραγγελίες και εσωτερικές διαδικασίες.</p>
     </div>
     <div class="work-tools" id="work-tools" hidden>
       <div class="work-filters" role="group" aria-label="Φίλτρα έργων">
@@ -83,8 +98,9 @@
     <div class="wrap section profile">
       <div>
         <h2 id="about-title">Βιογραφικό</h2>
-        <p>Δίπλωμα Ηλεκτρολόγου Μηχανικού και Μηχανικού Υπολογιστών από το Πανεπιστήμιο Πατρών. Η δουλειά μου περιλαμβάνει ανάπτυξη εφαρμογών, βάσεις δεδομένων και μηχανική μάθηση.</p>
+        <p>Είμαι διπλωματούχος Ηλεκτρολόγος Μηχανικός και Μηχανικός Υπολογιστών του Πανεπιστημίου Πατρών. Η δουλειά μου περιλαμβάνει ανάπτυξη εφαρμογών, βάσεις δεδομένων και μηχανική μάθηση.</p>
         <a class="btn primary" href="assets/Konstantinos_Toutounas_CV.pdf" target="_blank" rel="noopener">Άνοιγμα βιογραφικού (PDF) ↗</a>
+        <a class="btn plain" href="#code">Έργα στο GitHub ↓</a>
       </div>
       <div class="profile-project">
         <h3>Εφαρμογή διαχείρισης ακαδημίας τένις</h3>
@@ -119,11 +135,23 @@
     </div>
     <div class="lab-grid" id="lab-grid"></div>
   </section>
-  <section class="closing" aria-labelledby="closing-title">
+  <section class="closing" id="contact" aria-labelledby="closing-title">
     <div class="wrap closing-inner">
       <div><h2 id="closing-title">Ας συζητήσουμε το έργο σας</h2>
-      <p>Πείτε μου τι θέλετε να μπορεί να κάνει ο επισκέπτης της ιστοσελίδας σας.</p></div>
-      <a class="btn inverse" href="mailto:konstantinostoutounas@gmail.com?subject=Συζήτηση%20για%20ιστοσελίδα">Επικοινωνία με τον Κωνσταντίνο <span aria-hidden="true">↗</span></a>
+      <p>Πείτε μου τι θέλετε να μπορεί να κάνει ο επισκέπτης της ιστοσελίδας σας.</p>
+      <a class="contact-address" href="mailto:konstantinostoutounas@gmail.com">konstantinostoutounas@gmail.com</a></div>
+      <div class="contact-draft" id="contact-draft" hidden>
+        <label for="contact-type">Τύπος έργου</label>
+        <select id="contact-type">
+          <option>Νέα ιστοσελίδα</option>
+          <option>Επανασχεδιασμός ιστοσελίδας</option>
+          <option>Εφαρμογή για την επιχείρησή μου</option>
+          <option>Άλλο έργο</option>
+        </select>
+        <label for="contact-message">Τι χρειάζεστε; <small>(προαιρετικό)</small></label>
+        <textarea id="contact-message" rows="3" maxlength="600"></textarea>
+        <a class="btn inverse" id="contact-email" href="mailto:konstantinostoutounas@gmail.com">Άνοιγμα email <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </section>
 </div>
