@@ -15,12 +15,14 @@ function initializeExhibit() {
   const dialog = selector('exhibit-dialog');
   const rotation = selector('exhibit-rotation');
   const rotationLabel = selector('exhibit-rotation-label');
+  const timingBar = selector('exhibit-timing-bar');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const hover = matchMedia('(hover: hover) and (pointer: fine)');
   const rotationDelay = 5000;
   let selected = 0;
   let autoRotate = false;
   let rotationTimer = 0;
+  let timingAnimation = null;
   let pointerOverStage = false;
   let touchStart = null;
   let inView = !('IntersectionObserver' in window);
@@ -66,7 +68,15 @@ function initializeExhibit() {
   // Schedule from the last change so returning to the gallery gives the current project a full turn.
   function scheduleRotation() {
     clearTimeout(rotationTimer);
+    timingAnimation?.cancel();
+    timingAnimation = null;
     if (!autoRotate || !inView || document.hidden || pointerOverStage || touchStart) return;
+    if (!reduced.matches && typeof timingBar.animate === 'function') {
+      timingAnimation = timingBar.animate(
+        [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+        { duration: rotationDelay, fill: 'forwards' }
+      );
+    }
     rotationTimer = setTimeout(() => {
       show(selected + 1);
       scheduleRotation();

@@ -16,13 +16,16 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Η αρχική σελίδα του portfolio με τη 3D συλλογή έργων.">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ultradeveloper7.github.io/portfolio/">
   <link rel="icon" href="assets/mark.png">
   <link rel="stylesheet" href="portfolio.css">
   <link rel="stylesheet" href="exhibit.css">
-  <link rel="stylesheet" href="showcase.css">
+  <link rel="stylesheet" href="showcase.css?v=3">
+  <link rel="stylesheet" href="study.css">
   <script defer src="projects.js?v=2"></script>
-  <script defer src="portfolio.js?v=2"></script>
-  <script defer src="exhibit.js?v=2"></script>
+  <script defer src="portfolio.js?v=3"></script>
+  <script defer src="exhibit.js?v=3"></script>
+  <script defer src="study.js"></script>
 </head>
 <body class="portfolio-home">
 <a class="skip" href="#main">Στο περιεχόμενο</a>
@@ -56,6 +59,7 @@
           </div>
           <span class="exhibit-name">Επιλεγμένα έργα</span>
           <span class="exhibit-position" id="exhibit-position" aria-hidden="true"></span>
+          <div class="exhibit-timing" aria-hidden="true"><span id="exhibit-timing-bar"></span></div>
         </div>
         <div class="exhibit-description">
           <div class="exhibit-label" id="exhibit-label" aria-live="off" aria-atomic="true"><strong id="exhibit-title">UNC</strong><span id="exhibit-kind">Εφαρμογή σε ανάπτυξη</span></div>
@@ -82,17 +86,86 @@
   <section class="work-section wrap section" id="work" aria-labelledby="work-title">
     <div class="section-top">
       <h2 id="work-title"><span id="dental"></span>Επιλεγμένα έργα</h2>
-        <p>Από ιστοσελίδες που βοηθούν τον επισκέπτη να βρει τι χρειάζεται μέχρι εφαρμογές για ραντεβού, παραγγελίες και εσωτερικές διαδικασίες.</p>
+      <p>Δείτε πώς σχεδίασα τη διαδρομή του χρήστη σε μια εταιρική ιστοσελίδα, μια εφαρμογή παραγγελιών και ένα ημερολόγιο ραντεβού.</p>
     </div>
-    <div class="work-tools" id="work-tools" hidden>
-      <div class="work-filters" role="group" aria-label="Φίλτρα έργων">
-        <button type="button" data-work-filter="all" aria-pressed="true">Όλα</button>
-        <button type="button" data-work-filter="apps" aria-pressed="false">Εφαρμογές</button>
-        <button type="button" data-work-filter="websites" aria-pressed="false">Ιστοσελίδες</button>
+    <div class="work-study" id="work-study">
+      <nav class="study-nav" aria-label="Μετάβαση σε παρουσίαση έργου">
+        <div class="study-nav-projects">
+          <a data-study-link href="#case-exod">e-exodikastikos</a>
+          <a data-study-link href="#case-foodies">Foodies</a>
+          <a data-study-link href="#case-marathonio">Μαραθώνειο</a>
+        </div>
+        <a class="study-index-link" href="#work-index">Όλα τα έργα <span aria-hidden="true">↓</span></a>
+      </nav>
+      <div class="study-layout">
+        <div class="study-stage">
+          <div class="study-camera" aria-hidden="true"></div>
+          <div class="study-display">
+            <span class="study-display-name" aria-hidden="true"></span>
+            <nav class="study-steps" aria-label="Πλοήγηση στη σκηνή έργων">
+              <a class="study-step" id="study-prev" href="#case-marathonio" aria-label="Προηγούμενο έργο">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4m5 5-5-5 5-5"/></svg>
+              </a>
+              <span class="study-display-count" aria-hidden="true"></span>
+              <a class="study-step" id="study-next" href="#case-foodies" aria-label="Επόμενο έργο">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+              </a>
+            </nav>
+          </div>
+          <div class="study-track" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="study-chapters">
+          <article class="study-chapter" id="case-exod" tabindex="-1">
+            <div class="study-copy">
+              <p class="study-status">Δημόσια ιστοσελίδα</p>
+              <h3>e-exodikastikos</h3>
+              <p class="study-lead">Από την ενημέρωση στον προέλεγχο.</p>
+              <p>Ο επισκέπτης βρίσκει τον οδηγό, βλέπει τι χρειάζεται για τον προέλεγχο και έχει σαφές επόμενο βήμα για να επικοινωνήσει.</p>
+              <a class="study-action" href="https://e-exodikastikos.gr/" target="_blank" rel="noopener">Επίσκεψη στην ιστοσελίδα <span aria-hidden="true">↗</span></a>
+            </div>
+            <figure class="study-figure">
+              <img src="assets/work-exod.webp" width="1200" height="768" loading="lazy" decoding="async" alt="Η αρχική του e-exodikastikos με τον οδηγό και το κουμπί για δωρεάν προέλεγχο.">
+            </figure>
+          </article>
+          <article class="study-chapter" id="case-foodies" tabindex="-1">
+            <div class="study-copy">
+              <p class="study-status">Εφαρμογή παραγγελιών · GitHub</p>
+              <h3>Foodies</h3>
+              <p class="study-lead">Από την αναζήτηση στο καλάθι.</p>
+              <p>Οι κατηγορίες οδηγούν στα καταστήματα. Από εκεί, ο χρήστης βλέπει το μενού και προσθέτει προϊόντα στο καλάθι.</p>
+              <a class="study-action" href="foodies.html">Παρουσίαση του Foodies <span aria-hidden="true">↗</span></a>
+            </div>
+            <figure class="study-figure">
+              <img src="assets/work-foodies.webp" width="1200" height="768" loading="lazy" decoding="async" alt="Η εφαρμογή Foodies με αναζήτηση καταστημάτων και κατηγορίες φαγητού.">
+            </figure>
+          </article>
+          <article class="study-chapter" id="case-marathonio" tabindex="-1">
+            <div class="study-copy">
+              <p class="study-status">Διαδραστικό πρωτότυπο</p>
+              <h3>Μαραθώνειο</h3>
+              <p class="study-lead">Ραντεβού και διαθέσιμες ώρες στην ίδια οθόνη.</p>
+              <p>Η γραμματεία βλέπει τα ραντεβού ανά ιατρείο. Στο δείγμα μπορείτε να μεταφέρετε ένα ραντεβού σε διαθέσιμη ώρα.</p>
+              <a class="study-action" href="marathonio.html">Δοκιμή του ημερολογίου <span aria-hidden="true">↗</span></a>
+            </div>
+            <figure class="study-figure">
+              <img src="assets/work-marathonio.webp" width="1200" height="768" loading="lazy" decoding="async" alt="Δείγμα ημερήσιου προγράμματος με ραντεβού και διαθέσιμες ώρες ανά ιατρείο.">
+            </figure>
+          </article>
+        </div>
       </div>
-      <p class="work-count" id="work-count" role="status"></p>
     </div>
-    <div class="work-grid" id="work-grid"></div>
+    <section class="work-index" id="work-index" aria-labelledby="work-index-title">
+      <h3 id="work-index-title">Όλα τα έργα</h3>
+      <div class="work-tools" id="work-tools" hidden>
+        <div class="work-filters" role="group" aria-label="Φίλτρα έργων">
+          <button type="button" data-work-filter="all" aria-pressed="true">Όλα</button>
+          <button type="button" data-work-filter="apps" aria-pressed="false">Εφαρμογές</button>
+          <button type="button" data-work-filter="websites" aria-pressed="false">Ιστοσελίδες</button>
+        </div>
+        <p class="work-count" id="work-count" role="status"></p>
+      </div>
+      <div class="work-grid" id="work-grid"></div>
+    </section>
   </section>
   <section class="about-section" id="about" aria-labelledby="about-title">
     <div class="wrap section profile">

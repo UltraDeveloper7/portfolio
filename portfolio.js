@@ -11,7 +11,6 @@ function demoUrl(project) {
 
 function projectCard(project, demo = false) {
   const card = node('article', demo ? 'mini-card' : 'work-card');
-  if (!demo) card.dataset.project = project.id;
   const url = demo ? demoUrl(project) : project.url;
   const external = url?.startsWith('https://');
   const art = node(url ? 'a' : 'div', demo ? 'mini-art' : 'work-art');
@@ -73,7 +72,6 @@ const workFilterButtons = [...workTools.querySelectorAll('button[data-work-filte
 const workCount = document.querySelector('#work-count');
 
 function filterWorks(group) {
-  workGrid.dataset.view = group;
   let visible = 0;
   workCards.forEach(record => {
     const show = group === 'all' || record.group === group;

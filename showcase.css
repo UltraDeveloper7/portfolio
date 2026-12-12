@@ -61,6 +61,8 @@
 }
 
 .portfolio-home .exhibit-position { color: var(--gold); }
+.exhibit-timing { position: absolute; inset: auto 0 0; height: 3px; z-index: 1; pointer-events: none; }
+.exhibit-timing span { display: block; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left center; }
 .portfolio-home .exhibit-description { padding-block: 12px 4px; }
 .portfolio-home .exhibit-label span { color: var(--night-muted); }
 .exhibit :is(.exhibit-control, .exhibit-choice, .exhibit-arrow) { color: inherit; border-color: var(--night-line); }
@@ -75,31 +77,12 @@
 .portfolio-home .work-section .section-top { grid-template-columns: 1.1fr .9fr; }
 .portfolio-home .section-top h2,
 .portfolio-home :is(.profile, .closing) h2 { letter-spacing: -.045em; }
-.portfolio-home .work-tools { padding-block: 10px 0; border-top: 1px solid var(--line); }
+.portfolio-home .work-tools { padding-block: 10px 0; }
 .portfolio-home .work-filters { gap: 8px; }
 .portfolio-home .work-filters button { padding-inline: 15px; border-radius: 2px; }
-.portfolio-home .work-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.portfolio-home .work-card { grid-column: span 2; }
-.portfolio-home .work-grid[data-view=all] :where(.work-card:nth-child(-n+3)),
-.portfolio-home .work-grid[data-view=websites] :where(.work-card) { grid-column: span 3; }
-.portfolio-home .work-grid .work-card[data-project=exod] {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(18px, 4vw, 66px);
-  background: #e8ede3;
-  padding: clamp(16px, 3vw, 42px);
-  border: 0;
-}
-
+.portfolio-home .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .portfolio-home .work-card .card-title { letter-spacing: -.042em; }
-.portfolio-home .work-card[data-project=exod] .card-title { overflow-wrap: anywhere; font-size: clamp(27px, 4vw, 60px); }
-.portfolio-home .work-card[data-project=exod] .card-meta { justify-content: flex-start; margin-top: 0; }
-.portfolio-home .work-card[data-project=exod] .card-note { margin-block: 12px 9px; }
-.portfolio-home .work-card[data-project=exod] .work-art { aspect-ratio: 1.6; }
-.portfolio-home .work-card[data-project=exod] .text-link { margin-top: 4px; }
-.portfolio-home .work-card[data-project=exod] .art-arrow { background: var(--night); color: var(--night-text); border-color: var(--night); }
+.portfolio-home .work-card .card-title { font-size: clamp(24px, 2.45vw, 39px); overflow-wrap: anywhere; }
 .portfolio-home .work-card .repository { margin-inline-start: 0; }
 .portfolio-home .work-card .text-link + .repository { margin-inline-start: 14px; }
 
@@ -157,7 +140,6 @@
 
 @media (max-width: 1040px) {
   .portfolio-home .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .portfolio-home .work-grid[data-view] .work-card:not([data-project=exod]) { grid-column: auto; }
 }
 
 @media (max-width: 760px) {
@@ -170,7 +152,6 @@
   .portfolio-home .exhibit-panel:is([data-slot=left], [data-slot=right]) { z-index: 1; }
   .portfolio-home .work-section .section-top,
   .portfolio-home .closing-inner { grid-template-columns: 1fr; }
-  .portfolio-home .work-grid .work-card[data-project=exod] { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 550px) {
