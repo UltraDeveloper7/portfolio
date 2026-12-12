@@ -4,6 +4,8 @@
 :root{--ink:#1d2924;--soft:#47564e;--line:#c9c8b9;--paper:#fbf9f4;--opening:#f0ede4;--action:#245444;--dark:#203a31;--font:Manrope,"Segoe UI",sans-serif;--display:"Noto Serif",Georgia,serif;--ease:cubic-bezier(.16,1,.3,1)}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:18px;background:var(--paper)}
+/* Open shared work links in place while the project cards load. */
+html:has(#work:target){scroll-behavior:auto}
 body{margin:0;color:var(--ink);font:500 16px/1.6 var(--font);background:var(--paper)}
 body :focus-visible{outline:3px solid #285e4d;outline-offset:4px}
 #main:focus{outline:none}
